@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const stats = [
   { value: "12+", label: "Years tailoring" },
   { value: "4,800", label: "Home visits" },
@@ -69,38 +71,25 @@ export default function Hero() {
         </div>
 
         <div className="relative animate-fade-up [animation-delay:120ms]">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-brand-900 shadow-2xl shadow-brand-900/30">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-brand-900 shadow-2xl shadow-brand-900/30">
+            <Image
+              src="/images/hero-suit.jpg"
+              alt="Client wearing a freshly tailored navy suit"
+              fill
+              priority
+              sizes="(min-width: 768px) 480px, 100vw"
+              className="object-cover"
+            />
             <div
               aria-hidden
-              className="absolute inset-0 opacity-20"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(45deg, #ffffff22 0 2px, transparent 2px 14px)",
-              }}
+              className="absolute inset-0 bg-gradient-to-t from-brand-900/85 via-brand-900/25 to-transparent"
             />
-            <div className="absolute inset-0 flex flex-col justify-between p-8 text-white">
-              <svg
-                width="44"
-                height="44"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="opacity-90"
-              >
-                <circle cx="6" cy="6" r="3" />
-                <circle cx="6" cy="18" r="3" />
-                <line x1="20" y1="4" x2="8.12" y2="15.88" />
-                <line x1="14.47" y1="14.48" x2="20" y2="20" />
-                <line x1="8.12" y1="8.12" x2="12" y2="12" />
-              </svg>
+            <div className="absolute inset-0 flex flex-col justify-end p-8 text-white">
               <div>
                 <p className="font-serif text-2xl font-medium leading-snug">
                   “Tailoring is not a luxury of time — it should fit your life.”
                 </p>
-                <p className="mt-3 text-sm text-white/70">
+                <p className="mt-3 text-sm text-white/80">
                   — Élise Moreau, Master Tailor
                 </p>
               </div>

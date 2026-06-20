@@ -52,6 +52,12 @@ src/
     Section.tsx         # Shared section header
 ```
 
+## Images
+
+Photos in `public/images/` are from [Unsplash](https://unsplash.com) (free to
+use under the Unsplash License). Swap them for your own client/garment photos
+by replacing the files of the same name.
+
 ## Booking form
 
 The form posts JSON to `POST /api/booking`, which validates the required

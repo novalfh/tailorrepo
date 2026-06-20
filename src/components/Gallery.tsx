@@ -1,12 +1,37 @@
+import Image from "next/image";
 import { SectionHeader } from "./Section";
 
 const pieces = [
-  { name: "Two-piece navy suit", tag: "Bespoke", from: "from-brand-700 to-brand-900" },
-  { name: "Silk evening gown", tag: "Made-to-measure", from: "from-brand-500 to-brand-700" },
-  { name: "Tweed overcoat", tag: "Bespoke", from: "from-brand-800 to-brand-900" },
-  { name: "Linen summer dress", tag: "Made-to-measure", from: "from-brand-400 to-brand-600" },
-  { name: "Wedding waistcoat", tag: "Occasion", from: "from-brand-600 to-brand-800" },
-  { name: "Tailored work shirt", tag: "Everyday", from: "from-brand-500 to-brand-800" },
+  {
+    name: "Tailored business suit",
+    tag: "Bespoke",
+    src: "/images/gallery-business-suit.jpg",
+  },
+  {
+    name: "Blue tweed three-piece",
+    tag: "Bespoke",
+    src: "/images/gallery-tweed.jpg",
+  },
+  {
+    name: "Windowpane blazer",
+    tag: "Made-to-measure",
+    src: "/images/gallery-windowpane.jpg",
+  },
+  {
+    name: "Made-to-measure womenswear",
+    tag: "Made-to-measure",
+    src: "/images/gallery-womenswear.jpg",
+  },
+  {
+    name: "Smart-casual ensemble",
+    tag: "Everyday",
+    src: "/images/gallery-casual.jpg",
+  },
+  {
+    name: "Hand-finished knitwear",
+    tag: "Occasion",
+    src: "/images/gallery-knitwear.jpg",
+  },
 ];
 
 export default function Gallery() {
@@ -19,21 +44,22 @@ export default function Gallery() {
       />
 
       <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {pieces.map((p) => (
+        {pieces.map((p, i) => (
           <figure
             key={p.name}
-            className="group relative aspect-[4/5] overflow-hidden rounded-2xl shadow-sm"
+            className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-brand-100 shadow-sm"
           >
-            <div
-              className={`absolute inset-0 bg-gradient-to-br ${p.from} transition-transform duration-500 group-hover:scale-105`}
+            <Image
+              src={p.src}
+              alt={p.name}
+              fill
+              sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              priority={i < 3}
             />
             <div
               aria-hidden
-              className="absolute inset-0 opacity-15"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(135deg, #ffffff33 0 1px, transparent 1px 12px)",
-              }}
+              className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent"
             />
             <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-white">
               <div>
