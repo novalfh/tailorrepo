@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf8f5;
+  --foreground: #1c1917;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-playfair);
+
+  --color-cream: #faf8f5;
+  --color-ink: #1c1917;
+
+  --color-brand-50: #fbf6ef;
+  --color-brand-100: #f5e8d6;
+  --color-brand-200: #ebcfa9;
+  --color-brand-300: #ddb178;
+  --color-brand-400: #cf9450;
+  --color-brand-500: #c07d36;
+  --color-brand-600: #a5642b;
+  --color-brand-700: #844c26;
+  --color-brand-800: #6c3e25;
+  --color-brand-900: #5b3522;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
 }
